@@ -1,94 +1,97 @@
 package batcher
 
 import (
-	"runtime"
 	"sync/atomic"
 )
 
-const ringSize = 65536
+const ringMask = 8192 - 1
 
 type ringSlot struct {
-	sequence atomic.Uint64
+	sequence uint64
 	item     Item
 }
 
-type Ring struct {
-	mask uint64
+type RingBuffer struct {
+	enqueuePos atomic.Uint64
+	dequeuePos atomic.Uint64
 
-	head atomic.Uint64
-	tail atomic.Uint64
+	dropped atomic.Uint64
 
-	slots []ringSlot
+	slots [8192]ringSlot
 }
 
-func NewRing() *Ring {
+func NewRingBuffer() *RingBuffer {
 
-	r := &Ring{
-		mask:  ringSize - 1,
-		slots: make([]ringSlot, ringSize),
-	}
+	r := &RingBuffer{}
 
 	for i := range r.slots {
-		r.slots[i].sequence.Store(uint64(i))
+		r.slots[i].sequence = uint64(i)
 	}
 
 	return r
 }
 
-func (r *Ring) Enqueue(item Item) bool {
+func (r *RingBuffer) Enqueue(it Item) bool {
 
 	for {
 
-		pos := r.tail.Load()
+		pos := r.enqueuePos.Load()
 
-		slot := &r.slots[pos&r.mask]
+		slot := &r.slots[pos&ringMask]
 
-		seq := slot.sequence.Load()
+		seq := atomic.LoadUint64(&slot.sequence)
 
 		diff := int64(seq) - int64(pos)
 
 		if diff == 0 {
 
-			if r.tail.CompareAndSwap(pos, pos+1) {
+			if r.enqueuePos.CompareAndSwap(
+				pos,
+				pos+1,
+			) {
 
-				slot.item = item
+				slot.item = it
 
-				slot.sequence.Store(pos + 1)
+				atomic.StoreUint64(
+					&slot.sequence,
+					pos+1,
+				)
 
 				return true
 			}
 
 		} else if diff < 0 {
 
+			r.dropped.Add(1)
 			return false
-
-		} else {
-
-			runtime.Gosched()
 		}
 	}
 }
 
-func (r *Ring) Dequeue(out *Item) bool {
+func (r *RingBuffer) Dequeue(out *Item) bool {
 
 	for {
 
-		pos := r.head.Load()
+		pos := r.dequeuePos.Load()
 
-		slot := &r.slots[pos&r.mask]
+		slot := &r.slots[pos&ringMask]
 
-		seq := slot.sequence.Load()
+		seq := atomic.LoadUint64(&slot.sequence)
 
 		diff := int64(seq) - int64(pos+1)
 
 		if diff == 0 {
 
-			if r.head.CompareAndSwap(pos, pos+1) {
+			if r.dequeuePos.CompareAndSwap(
+				pos,
+				pos+1,
+			) {
 
 				*out = slot.item
 
-				slot.sequence.Store(
-					pos + ringSize,
+				atomic.StoreUint64(
+					&slot.sequence,
+					pos+8192,
 				)
 
 				return true
@@ -97,18 +100,18 @@ func (r *Ring) Dequeue(out *Item) bool {
 		} else if diff < 0 {
 
 			return false
-
-		} else {
-
-			runtime.Gosched()
 		}
 	}
 }
 
-func (r *Ring) Len() int {
+func (r *RingBuffer) Len() int {
 
-	head := r.head.Load()
-	tail := r.tail.Load()
+	enq := r.enqueuePos.Load()
+	deq := r.dequeuePos.Load()
 
-	return int(tail - head)
+	return int(enq - deq)
+}
+
+func (r *RingBuffer) DroppedTotal() uint64 {
+	return r.dropped.Load()
 }

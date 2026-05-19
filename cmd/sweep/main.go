@@ -91,7 +91,7 @@ func runExperiment(exp Experiment) {
 	for i := 0; i < exp.Workers; i++ {
 
 		worker := batcher.NewWorker(
-			dispatcher.Shard(i).Chan(),
+			dispatcher.Shard(i),
 			done,
 			config,
 			nil,
@@ -107,13 +107,6 @@ func runExperiment(exp Experiment) {
 	recorder := telemetry.NewRecorder(totalRequests)
 
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
-
-	zipf := rand.NewZipf(
-		rng,
-		1.2,
-		3,
-		15,
-	)
 
 	start := time.Now()
 
@@ -134,7 +127,7 @@ func runExperiment(exp Experiment) {
 			req := batcher.Item{
 				RequestID: uint64(id + 1),
 				ModelID:   1,
-				SessionID: uint32(zipf.Uint64()),
+				SessionID: uint32(rng.Uint64()),
 
 				Tokens: []uint32{
 					101,

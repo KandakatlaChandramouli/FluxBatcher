@@ -27,7 +27,7 @@ func main() {
 	for i := 0; i < workerCount; i++ {
 
 		worker := batcher.NewWorker(
-			dispatcher.Shard(i).Chan(),
+			dispatcher.Shard(i),
 			done,
 			config,
 			nil,
@@ -57,13 +57,6 @@ func main() {
 
 	rng := rand.New(rand.NewSource(time.Now().UnixNano()))
 
-	zipf := rand.NewZipf(
-		rng,
-		1.2,
-		3,
-		15,
-	)
-
 	var wg sync.WaitGroup
 
 	for i := 0; i < totalRequests; i++ {
@@ -78,7 +71,7 @@ func main() {
 
 			doneCh := make(batcher.Completion, 1)
 
-			session := uint32(zipf.Uint64())
+			session := uint32(rng.Uint64())
 
 			req := batcher.Item{
 				RequestID: uint64(id + 1),

@@ -1,0 +1,5 @@
+nohup: ignoring input
+2026/05/19 12:02:55 runtime started
+2026/05/19 12:02:55 pprof: http://localhost:6060/debug/pprof
+2026/05/19 12:02:55 listen tcp 127.0.0.1:6060: bind: address already in use
+signal: killed

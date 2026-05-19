@@ -53,7 +53,7 @@ func main() {
 	for i := 0; i < workerCount; i++ {
 
 		worker := batcher.NewWorker(
-			dispatcher.Shard(i).Chan(),
+			dispatcher.Shard(i),
 			done,
 			config,
 			func(batchSize int, latencyUs uint32) {
@@ -97,13 +97,6 @@ func producerLoop(
 
 	localBatch := make([]batcher.Item, 0, 32)
 
-	zipf := rand.NewZipf(
-		rng,
-		1.2,
-		3,
-		15,
-	)
-
 	doneCh := make(batcher.Completion, 1)
 
 	tokens := []uint32{
@@ -120,7 +113,7 @@ func producerLoop(
 		req := batcher.Item{
 			RequestID: id,
 			ModelID:   1,
-			SessionID: uint32(zipf.Uint64()),
+			SessionID: uint32(rng.Uint64()),
 
 			Tokens: tokens,
 
@@ -131,7 +124,15 @@ func producerLoop(
 
 		if depth > 24000 {
 			if depth > 20000 {
-				time.Sleep(250 * time.Microsecond)
+				depth := dispatcher.Shard(0).Len()
+
+				if depth > 7000 {
+					time.Sleep(750 * time.Microsecond)
+				} else if depth > 5000 {
+					time.Sleep(250 * time.Microsecond)
+				} else if depth > 2500 {
+					time.Sleep(50 * time.Microsecond)
+				}
 			} else {
 				time.Sleep(25 * time.Microsecond)
 			}

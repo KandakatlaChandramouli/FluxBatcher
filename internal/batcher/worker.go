@@ -36,14 +36,13 @@ func (bm *batchMatrix) push(
 }
 
 type Worker struct {
-	queue      *Queue
-	controller *AdaptiveController
-
-	src <-chan Item
+	queue *RingBuffer
 
 	done <-chan struct{}
 
 	config Config
+
+	controller *AdaptiveController
 
 	onFlush func(
 		batchSize int,
@@ -54,7 +53,7 @@ type Worker struct {
 }
 
 func NewWorker(
-	src <-chan Item,
+	queue *RingBuffer,
 	done <-chan struct{},
 	config Config,
 	onFlush func(
@@ -64,17 +63,20 @@ func NewWorker(
 ) *Worker {
 
 	w := &Worker{
+		queue: queue,
+		done:  done,
+
+		config: config,
+
 		controller: NewAdaptiveController(
 			uint64(config.BatchSize),
 		),
 
-		src:     src,
-		done:    done,
-		config:  config,
 		onFlush: onFlush,
 	}
 
 	w.pool.New = func() any {
+
 		return &batchMatrix{
 			items: make(
 				[]*Item,
@@ -103,19 +105,6 @@ func (w *Worker) Run() {
 
 	flushEvery := w.controller.FlushTimeout()
 
-	queueDepth := len(w.src)
-
-	if queueDepth > 2000 {
-		flushEvery = flushEvery * 2
-	}
-
-	if queueDepth < 256 {
-		flushEvery = flushEvery / 2
-		if flushEvery < 50*time.Microsecond {
-			flushEvery = 50 * time.Microsecond
-		}
-	}
-
 	deadline := time.Now().Add(flushEvery)
 
 	for {
@@ -125,11 +114,14 @@ func (w *Worker) Run() {
 		case <-w.done:
 			return
 
-		case it, ok := <-w.src:
+		default:
+		}
 
-			if !ok {
-				return
-			}
+		var it Item
+
+		ok := w.queue.Dequeue(&it)
+
+		if ok {
 
 			bm.push(it)
 
@@ -142,18 +134,22 @@ func (w *Worker) Run() {
 				deadline = time.Now().Add(flushEvery)
 			}
 
-		default:
-
-			if bm.count > 0 &&
-				time.Now().After(deadline) {
-
-				w.flush(bm)
-
-				bm.reset()
-
-				deadline = time.Now().Add(flushEvery)
-			}
+			continue
 		}
+
+		now := time.Now()
+
+		if bm.count > 0 &&
+			now.After(deadline) {
+
+			w.flush(bm)
+
+			bm.reset()
+
+			deadline = time.Now().Add(flushEvery)
+		}
+
+		time.Sleep(10 * time.Microsecond)
 	}
 }
 

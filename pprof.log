@@ -1,0 +1,5 @@
+nohup: ignoring input
+Fetching profile over HTTP from http://localhost:6060/debug/pprof/profile?seconds=20
+Saved profile in /root/pprof/pprof.runtime.samples.cpu.006.pb.gz
+Serving web UI on http://localhost:8081
+listen tcp 127.0.0.1:8081: bind: address already in use

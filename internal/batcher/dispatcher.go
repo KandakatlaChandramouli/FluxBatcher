@@ -2,7 +2,6 @@ package batcher
 
 import (
 	"errors"
-	"hash/fnv"
 	"sync/atomic"
 )
 
@@ -12,7 +11,7 @@ var ErrQueueFull = errors.New(
 
 type Dispatcher struct {
 	globalDepth atomic.Int64
-	shards      []*Queue
+	shards      []*RingBuffer
 
 	mask uint64
 
@@ -37,12 +36,12 @@ func NewDispatcher(
 	}
 
 	shards := make(
-		[]*Queue,
+		[]*RingBuffer,
 		nShards,
 	)
 
 	for i := 0; i < nShards; i++ {
-		shards[i] = NewQueue()
+		shards[i] = NewRingBuffer()
 	}
 
 	d := &Dispatcher{
@@ -55,30 +54,19 @@ func NewDispatcher(
 }
 
 func (d *Dispatcher) hashShard(
-	sessionID uint64,
-) uint64 {
+	key uint64,
+) int {
 
-	h := fnv.New64a()
+	key ^= key >> 33
+	key *= 0xff51afd7ed558ccd
+	key ^= key >> 33
+	key *= 0xc4ceb9fe1a85ec53
+	key ^= key >> 33
 
-	var b [8]byte
-
-	b[0] = byte(sessionID)
-	b[1] = byte(sessionID >> 8)
-	b[2] = byte(sessionID >> 16)
-	b[3] = byte(sessionID >> 24)
-	b[4] = byte(sessionID >> 32)
-	b[5] = byte(sessionID >> 40)
-	b[6] = byte(sessionID >> 48)
-	b[7] = byte(sessionID >> 56)
-
-	_, _ = h.Write(b[:])
-
-	return h.Sum64() & d.mask
+	return int(key & uint64(len(d.shards)-1))
 }
 
-func (d *Dispatcher) shardIndex(
-	req *Item,
-) uint64 {
+func (d *Dispatcher) shardIndex(req Item) int {
 
 	switch d.strategy {
 
@@ -111,20 +99,20 @@ func (d *Dispatcher) Dispatch(
 	req Item,
 ) error {
 
-	idx := d.shardIndex(&req)
+	idx := d.shardIndex(req)
 
-	err := d.shards[idx].Enqueue(req)
+	ok := d.shards[idx].Enqueue(req)
 
-	if err == nil {
-		d.globalDepth.Add(1)
+	if !ok {
+		return ErrQueueFull
 	}
 
-	return err
+	return nil
 }
 
 func (d *Dispatcher) Shard(
 	i int,
-) *Queue {
+) *RingBuffer {
 
 	return d.shards[i]
 }

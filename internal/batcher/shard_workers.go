@@ -2,19 +2,25 @@ package batcher
 
 func StartShardWorkers(
 	dispatcher *Dispatcher,
-	cfg Config,
+	config Config,
 	done <-chan struct{},
-	onFlush func(int, uint32),
+	onFlush func(
+		batchSize int,
+		latencyUs uint32,
+	),
 ) []*Worker {
 
-	workers := make([]*Worker, len(dispatcher.shards))
+	workers := make(
+		[]*Worker,
+		dispatcher.NumShards(),
+	)
 
-	for i := range dispatcher.shards {
+	for i := 0; i < dispatcher.NumShards(); i++ {
 
 		w := NewWorker(
-			dispatcher.shards[i].Chan(),
+			dispatcher.shards[i],
 			done,
-			cfg,
+			config,
 			onFlush,
 		)
 
