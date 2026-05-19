@@ -1,0 +1,5 @@
+*.out
+*.log
+*.tar.gz
+pprof.log
+runtime.log
