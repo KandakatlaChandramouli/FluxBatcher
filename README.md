@@ -2,26 +2,49 @@
 
 High-performance concurrent batching runtime for AI inference workloads.
 
+---
+
+## Throughput Scaling
+
+![Throughput Scaling](docs/benchmarks/throughput_scaling.png)
+
+---
+
+## P99 Latency Scaling
+
+![P99 Scaling](docs/benchmarks/p99_scaling.png)
+
+---
+
 ## Features
 
-- adaptive batching
 - shard-based dispatching
 - ring-buffer queues
-- concurrent worker orchestration
-- synthetic inference benchmarking
-- runtime profiling with pprof
+- concurrent workers
+- adaptive batching
+- profiling with pprof
+- throughput benchmarking
 
-## Architecture
+---
 
-COMING SOON
+## Runtime Characteristics
 
-## Benchmark Results
+Observed latency:
 
-COMING SOON
+- p50: ~72us
+- p95: ~85us
+- p99: workload dependent
 
-## Profiling
+---
 
-COMING SOON
+## Bottlenecks Identified
+
+- dispatcher routing
+- enqueue contention
+- atomic operations
+- batching pressure
+
+---
 
 ## Future Work
 
@@ -29,3 +52,4 @@ COMING SOON
 - SIMD batching
 - GPU dispatch
 - io_uring networking
+
