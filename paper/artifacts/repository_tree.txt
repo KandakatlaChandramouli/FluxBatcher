@@ -1,0 +1,239 @@
+.
+├── Makefile
+├── README.md
+├── SYSTEM_SPEC.md
+├── adaptive.txt
+├── admission.txt
+├── all_metrics.json
+├── architecture.dot
+├── architecture.png
+├── baseline.txt
+├── batcher.test
+├── benchmarks
+│   ├── analysis
+│   │   └── results.csv
+│   ├── analyze.py
+│   ├── baselines
+│   │   └── ringbuffer_v1.txt
+│   ├── drops.png
+│   ├── inference_soak_test.go
+│   ├── latency.png
+│   ├── plot.py
+│   ├── plots
+│   │   ├── p99_scaling.png
+│   │   └── throughput_scaling.png
+│   ├── profiles
+│   │   ├── profile_16_16.pb.gz
+│   │   ├── profile_16_32.pb.gz
+│   │   ├── profile_16_64.pb.gz
+│   │   ├── profile_16_8.pb.gz
+│   │   ├── profile_1_16.pb.gz
+│   │   ├── profile_1_32.pb.gz
+│   │   ├── profile_1_64.pb.gz
+│   │   ├── profile_1_8.pb.gz
+│   │   ├── profile_2_16.pb.gz
+│   │   ├── profile_2_32.pb.gz
+│   │   ├── profile_2_64.pb.gz
+│   │   ├── profile_2_8.pb.gz
+│   │   ├── profile_4_16.pb.gz
+│   │   ├── profile_4_32.pb.gz
+│   │   ├── profile_4_64.pb.gz
+│   │   ├── profile_4_8.pb.gz
+│   │   ├── profile_8_16.pb.gz
+│   │   ├── profile_8_32.pb.gz
+│   │   ├── profile_8_64.pb.gz
+│   │   └── profile_8_8.pb.gz
+│   ├── results
+│   │   ├── metrics_16_16.json
+│   │   ├── metrics_16_32.json
+│   │   ├── metrics_16_64.json
+│   │   ├── metrics_16_8.json
+│   │   ├── metrics_1_16.json
+│   │   ├── metrics_1_32.json
+│   │   ├── metrics_1_64.json
+│   │   ├── metrics_1_8.json
+│   │   ├── metrics_2_16.json
+│   │   ├── metrics_2_32.json
+│   │   ├── metrics_2_64.json
+│   │   ├── metrics_2_8.json
+│   │   ├── metrics_4_16.json
+│   │   ├── metrics_4_32.json
+│   │   ├── metrics_4_64.json
+│   │   ├── metrics_4_8.json
+│   │   ├── metrics_8_16.json
+│   │   ├── metrics_8_32.json
+│   │   ├── metrics_8_64.json
+│   │   ├── metrics_8_8.json
+│   │   ├── runtime_16_16.log
+│   │   ├── runtime_16_32.log
+│   │   ├── runtime_16_64.log
+│   │   ├── runtime_16_8.log
+│   │   ├── runtime_1_16.log
+│   │   ├── runtime_1_32.log
+│   │   ├── runtime_1_64.log
+│   │   ├── runtime_1_8.log
+│   │   ├── runtime_2_16.log
+│   │   ├── runtime_2_32.log
+│   │   ├── runtime_2_64.log
+│   │   ├── runtime_2_8.log
+│   │   ├── runtime_4_16.log
+│   │   ├── runtime_4_32.log
+│   │   ├── runtime_4_64.log
+│   │   ├── runtime_4_8.log
+│   │   ├── runtime_8_16.log
+│   │   ├── runtime_8_32.log
+│   │   ├── runtime_8_64.log
+│   │   └── runtime_8_8.log
+│   ├── results.csv
+│   ├── run.sh
+│   └── throughput.png
+├── cmd
+│   ├── api
+│   │   └── main.go
+│   ├── runtime
+│   │   └── main.go
+│   └── sweep
+│       └── main.go
+├── controller.txt
+├── cpu.out
+├── cpu.png
+├── cpu.prof
+├── cpu.svg
+├── cpu_breakdown.png
+├── cpu_breakdown.py
+├── docs
+│   ├── benchmarks
+│   │   ├── analysis.md
+│   │   ├── p99_scaling.png
+│   │   └── throughput_scaling.png
+│   ├── diagrams
+│   │   └── architecture.md
+│   └── figures
+├── files.txt
+├── full_test.log
+├── go.mod
+├── go.sum
+├── heatmap.py
+├── internal
+│   ├── batcher
+│   │   ├── adaptive.go
+│   │   ├── admission.go
+│   │   ├── channelbench_test.go
+│   │   ├── config.go
+│   │   ├── controller.go
+│   │   ├── dispatcher.go
+│   │   ├── item.go
+│   │   ├── ring.go
+│   │   ├── ringbench_test.go
+│   │   ├── ringbuffer_test.go
+│   │   ├── ringcontention_test.go
+│   │   ├── routing.go
+│   │   ├── shard_workers.go
+│   │   └── worker.go
+│   ├── dashboard
+│   │   └── server.go
+│   ├── engine
+│   │   ├── kernel.go
+│   │   ├── matrix.go
+│   │   └── pool.go
+│   ├── pool
+│   │   └── tokens.go
+│   ├── profiler
+│   │   └── profiler.go
+│   └── telemetry
+│       ├── exporter.go
+│       ├── latency.go
+│       ├── runtime.go
+│       ├── sampler.go
+│       └── shards.go
+├── latency_heatmap.png
+├── latency_heatmap.py
+├── mem.prof
+├── overleaf_submission
+│   ├── figures
+│   │   ├── fig_architecture.pdf
+│   │   ├── fig_architecture.png
+│   │   ├── fig_cpu_breakdown.pdf
+│   │   ├── fig_cpu_breakdown.png
+│   │   ├── fig_latency_heatmap.pdf
+│   │   ├── fig_latency_heatmap.png
+│   │   ├── fig_pareto_frontier.pdf
+│   │   ├── fig_pareto_frontier.png
+│   │   ├── fig_scaling.pdf
+│   │   ├── fig_scaling.png
+│   │   ├── fig_throughput_heatmap.pdf
+│   │   └── fig_throughput_heatmap.png
+│   ├── final_benchmarks.txt
+│   └── ringbuffer_v1.txt
+├── paper
+│   ├── FIGURES.md
+│   ├── artifacts
+│   │   ├── cpu_profile_summary.txt
+│   │   ├── final_benchmarks.txt
+│   │   ├── loc.txt
+│   │   ├── repository_tree.txt
+│   │   └── ringbuffer_v1.txt
+│   ├── cpu_profile_summary.txt
+│   └── figures
+│       ├── fig_architecture.pdf
+│       ├── fig_architecture.png
+│       ├── fig_cpu_breakdown.pdf
+│       ├── fig_cpu_breakdown.png
+│       ├── fig_latency_heatmap.pdf
+│       ├── fig_latency_heatmap.png
+│       ├── fig_p99_scaling.pdf
+│       ├── fig_p99_scaling.png
+│       ├── fig_pareto_frontier.pdf
+│       ├── fig_pareto_frontier.png
+│       ├── fig_scaling.pdf
+│       ├── fig_scaling.png
+│       ├── fig_throughput_heatmap.pdf
+│       ├── fig_throughput_heatmap.png
+│       ├── fig_throughput_scaling.pdf
+│       └── fig_throughput_scaling.png
+├── pareto.py
+├── pareto_frontier.png
+├── pprof.log
+├── profile.png
+├── profile.svg
+├── profile_reports
+│   ├── profile_16_16.txt
+│   ├── profile_16_32.txt
+│   ├── profile_16_64.txt
+│   ├── profile_16_8.txt
+│   ├── profile_1_16.txt
+│   ├── profile_1_32.txt
+│   ├── profile_1_64.txt
+│   ├── profile_1_8.txt
+│   ├── profile_2_16.txt
+│   ├── profile_2_32.txt
+│   ├── profile_2_64.txt
+│   ├── profile_2_8.txt
+│   ├── profile_4_16.txt
+│   ├── profile_4_32.txt
+│   ├── profile_4_64.txt
+│   ├── profile_4_8.txt
+│   ├── profile_8_16.txt
+│   ├── profile_8_32.txt
+│   ├── profile_8_64.txt
+│   └── profile_8_8.txt
+├── proto
+│   └── inference
+│       └── v1
+│           └── router.proto
+├── repo.txt
+├── runtime.log
+├── scaling.png
+├── scaling.py
+├── scripts
+│   ├── bench.sh
+│   ├── plot_results.py
+│   └── profile.sh
+├── throughput_heatmap.png
+├── throughput_heatmap.py
+├── trace.out
+└── web
+    └── dashboard
+        └── index.html
+
+34 directories, 203 files

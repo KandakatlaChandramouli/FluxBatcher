@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher
+cpu: AMD EPYC 7763 64-Core Processor                
+BenchmarkChannelQueue-4           	24006502	        50.35 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRingBuffer-4             	 8687372	       232.0 ns/op	       0 B/op	       0 allocs/op
+BenchmarkRingBufferContention-4   	100000000	       125.9 ns/op	       0 B/op	       0 allocs/op
+PASS
+ok  	github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher	22.860s

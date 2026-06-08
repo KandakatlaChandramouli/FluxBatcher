@@ -1,0 +1,17 @@
+File: batcher.test
+Build ID: df64d3d7916e02aa3956570f79b056bfab281142
+Type: cpu
+Time: 2026-06-08 12:23:11 UTC
+Duration: 21.51s, Total samples = 78.36s (364.22%)
+Showing nodes accounting for 78.11s, 99.68% of 78.36s total
+Dropped 9 nodes (cum <= 0.39s)
+      flat  flat%   sum%        cum   cum%
+    38.59s 49.25% 49.25%     38.90s 49.64%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*RingBuffer).Enqueue
+    26.39s 33.68% 82.92%     64.44s 82.24%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.BenchmarkRingBufferContention.func1
+    11.92s 15.21% 98.14%     12.19s 15.56%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*RingBuffer).Dequeue (inline)
+     0.57s  0.73% 98.86%      1.51s  1.93%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.BenchmarkRingBuffer
+     0.44s  0.56% 99.43%      0.46s  0.59%  sync/atomic.(*Uint64).CompareAndSwap (inline)
+     0.11s  0.14% 99.57%     11.85s 15.12%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.BenchmarkRingBuffer.func1
+     0.09s  0.11% 99.68%      0.54s  0.69%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.BenchmarkRingBufferContention
+         0     0% 99.68%      2.05s  2.62%  testing.(*B).launch
+         0     0% 99.68%      2.05s  2.62%  testing.(*B).runN
