@@ -1,0 +1,22 @@
+digraph FluxBatcher {
+
+rankdir=LR
+
+node [shape=box style=filled]
+
+Producer
+Dispatcher
+RingBuffer
+Workers
+Inference
+Telemetry
+Dashboard
+
+Producer -> Dispatcher
+Dispatcher -> RingBuffer
+RingBuffer -> Workers
+Workers -> Inference
+
+Workers -> Telemetry
+Telemetry -> Dashboard
+}

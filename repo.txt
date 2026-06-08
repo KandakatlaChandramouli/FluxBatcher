@@ -1,0 +1,146 @@
+.
+├── Makefile
+├── README.md
+├── SYSTEM_SPEC.md
+├── batcher.test
+├── benchmarks
+│   ├── analysis
+│   │   └── results.csv
+│   ├── analyze.py
+│   ├── drops.png
+│   ├── inference_soak_test.go
+│   ├── latency.png
+│   ├── plot.py
+│   ├── plots
+│   │   ├── p99_scaling.png
+│   │   └── throughput_scaling.png
+│   ├── profiles
+│   │   ├── profile_16_16.pb.gz
+│   │   ├── profile_16_32.pb.gz
+│   │   ├── profile_16_64.pb.gz
+│   │   ├── profile_16_8.pb.gz
+│   │   ├── profile_1_16.pb.gz
+│   │   ├── profile_1_32.pb.gz
+│   │   ├── profile_1_64.pb.gz
+│   │   ├── profile_1_8.pb.gz
+│   │   ├── profile_2_16.pb.gz
+│   │   ├── profile_2_32.pb.gz
+│   │   ├── profile_2_64.pb.gz
+│   │   ├── profile_2_8.pb.gz
+│   │   ├── profile_4_16.pb.gz
+│   │   ├── profile_4_32.pb.gz
+│   │   ├── profile_4_64.pb.gz
+│   │   ├── profile_4_8.pb.gz
+│   │   ├── profile_8_16.pb.gz
+│   │   ├── profile_8_32.pb.gz
+│   │   ├── profile_8_64.pb.gz
+│   │   └── profile_8_8.pb.gz
+│   ├── results
+│   │   ├── metrics_16_16.json
+│   │   ├── metrics_16_32.json
+│   │   ├── metrics_16_64.json
+│   │   ├── metrics_16_8.json
+│   │   ├── metrics_1_16.json
+│   │   ├── metrics_1_32.json
+│   │   ├── metrics_1_64.json
+│   │   ├── metrics_1_8.json
+│   │   ├── metrics_2_16.json
+│   │   ├── metrics_2_32.json
+│   │   ├── metrics_2_64.json
+│   │   ├── metrics_2_8.json
+│   │   ├── metrics_4_16.json
+│   │   ├── metrics_4_32.json
+│   │   ├── metrics_4_64.json
+│   │   ├── metrics_4_8.json
+│   │   ├── metrics_8_16.json
+│   │   ├── metrics_8_32.json
+│   │   ├── metrics_8_64.json
+│   │   ├── metrics_8_8.json
+│   │   ├── runtime_16_16.log
+│   │   ├── runtime_16_32.log
+│   │   ├── runtime_16_64.log
+│   │   ├── runtime_16_8.log
+│   │   ├── runtime_1_16.log
+│   │   ├── runtime_1_32.log
+│   │   ├── runtime_1_64.log
+│   │   ├── runtime_1_8.log
+│   │   ├── runtime_2_16.log
+│   │   ├── runtime_2_32.log
+│   │   ├── runtime_2_64.log
+│   │   ├── runtime_2_8.log
+│   │   ├── runtime_4_16.log
+│   │   ├── runtime_4_32.log
+│   │   ├── runtime_4_64.log
+│   │   ├── runtime_4_8.log
+│   │   ├── runtime_8_16.log
+│   │   ├── runtime_8_32.log
+│   │   ├── runtime_8_64.log
+│   │   └── runtime_8_8.log
+│   ├── results.csv
+│   ├── run.sh
+│   └── throughput.png
+├── cmd
+│   ├── api
+│   │   └── main.go
+│   ├── runtime
+│   │   └── main.go
+│   └── sweep
+│       └── main.go
+├── cpu.out
+├── docs
+│   ├── benchmarks
+│   │   ├── analysis.md
+│   │   ├── p99_scaling.png
+│   │   └── throughput_scaling.png
+│   └── diagrams
+│       └── architecture.md
+├── go.mod
+├── go.sum
+├── internal
+│   ├── batcher
+│   │   ├── adaptive.go
+│   │   ├── admission.go
+│   │   ├── channelbench_test.go
+│   │   ├── config.go
+│   │   ├── controller.go
+│   │   ├── dispatcher.go
+│   │   ├── item.go
+│   │   ├── ring.go
+│   │   ├── ringbench_test.go
+│   │   ├── ringbuffer_test.go
+│   │   ├── ringcontention_test.go
+│   │   ├── routing.go
+│   │   ├── shard_workers.go
+│   │   └── worker.go
+│   ├── dashboard
+│   │   └── server.go
+│   ├── engine
+│   │   ├── kernel.go
+│   │   ├── matrix.go
+│   │   └── pool.go
+│   ├── pool
+│   │   └── tokens.go
+│   ├── profiler
+│   │   └── profiler.go
+│   └── telemetry
+│       ├── exporter.go
+│       ├── latency.go
+│       ├── runtime.go
+│       ├── sampler.go
+│       └── shards.go
+├── pprof.log
+├── proto
+│   └── inference
+│       └── v1
+├── repo.txt
+├── runtime.log
+├── scripts
+│   ├── bench.sh
+│   ├── plot_results.py
+│   └── profile.sh
+├── trace.out
+└── web
+    └── dashboard
+        └── index.html
+
+26 directories, 118 files

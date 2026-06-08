@@ -7,11 +7,7 @@ import (
 
 func BenchmarkRingBuffer(b *testing.B) {
 
-	q, err := NewRingQueue(4096)
-
-	if err != nil {
-		b.Fatal(err)
-	}
+	q := NewRingBuffer()
 
 	var wg sync.WaitGroup
 

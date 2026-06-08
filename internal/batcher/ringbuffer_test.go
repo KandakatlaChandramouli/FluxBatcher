@@ -8,11 +8,7 @@ import (
 
 func TestRingBufferBasic(t *testing.T) {
 
-	rb, err := NewRingBuffer(1024)
-
-	if err != nil {
-		t.Fatal(err)
-	}
+	rb := NewRingBuffer()
 
 	const total = 10000
 
@@ -84,11 +80,7 @@ func TestRingBufferBasic(t *testing.T) {
 
 func TestRingBufferWraparound(t *testing.T) {
 
-	rb, err := NewRingBuffer(8)
-
-	if err != nil {
-		t.Fatal(err)
-	}
+	rb := NewRingBuffer()
 
 	const total = 200000
 

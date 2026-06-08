@@ -7,11 +7,7 @@ import (
 
 func BenchmarkRingBufferContention(b *testing.B) {
 
-	q, err := NewRingQueue(1024)
-
-	if err != nil {
-		b.Fatal(err)
-	}
+	q := NewRingBuffer()
 
 	const producers = 16
 
