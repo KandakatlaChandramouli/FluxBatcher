@@ -1,0 +1,23 @@
+File: runtime
+Build ID: 4ebeba7a348d01f5fc307370eeb43b90b9a20f36
+Type: cpu
+Time: 2026-05-19 12:05:21 UTC
+Duration: 10.16s, Total samples = 18.61s (183.13%)
+Showing nodes accounting for 18.28s, 98.23% of 18.61s total
+Dropped 45 nodes (cum <= 0.09s)
+      flat  flat%   sum%        cum   cum%
+     3.92s 21.06% 21.06%      3.93s 21.12%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*RingBuffer).Enqueue
+     3.23s 17.36% 38.42%     16.56s 88.98%  main.producerLoop
+     2.43s 13.06% 51.48%      2.45s 13.16%  sync/atomic.(*Uint64).Add (inline)
+     2.30s 12.36% 63.84%      7.78s 41.81%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).Dispatch
+     1.18s  6.34% 70.18%      1.56s  8.38%  runtime.chanrecv
+     1.08s  5.80% 75.98%      1.10s  5.91%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).hashShard (inline)
+     1.04s  5.59% 81.57%      1.84s  9.89%  github.com/KandakatlaChandramouli/fluxbatcher/internal/engine.RunSyntheticInference
+     0.96s  5.16% 86.73%      0.96s  5.16%  math/rand.(*rngSource).Uint64
+     0.80s  4.30% 91.03%      0.80s  4.30%  github.com/KandakatlaChandramouli/fluxbatcher/internal/engine.mix64 (inline)
+     0.43s  2.31% 93.34%      1.54s  8.28%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).shardIndex
+     0.38s  2.04% 95.38%      0.38s  2.04%  runtime.empty
+     0.29s  1.56% 96.94%      1.25s  6.72%  math/rand.(*Rand).Uint64
+     0.20s  1.07% 98.01%      1.76s  9.46%  runtime.selectnbrecv
+     0.02s  0.11% 98.12%      2.04s 10.96%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Worker).Run
+     0.02s  0.11% 98.23%      1.92s 10.32%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Worker).flush

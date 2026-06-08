@@ -1,0 +1,26 @@
+File: runtime
+Build ID: 4ebeba7a348d01f5fc307370eeb43b90b9a20f36
+Type: cpu
+Time: 2026-05-19 12:04:31 UTC
+Duration: 10.14s, Total samples = 15.72s (155.06%)
+Showing nodes accounting for 15.51s, 98.66% of 15.72s total
+Dropped 18 nodes (cum <= 0.08s)
+      flat  flat%   sum%        cum   cum%
+     3.21s 20.42% 20.42%      3.24s 20.61%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*RingBuffer).Enqueue
+     2.91s 18.51% 38.93%     13.93s 88.61%  main.producerLoop
+     2.21s 14.06% 52.99%      2.21s 14.06%  sync/atomic.(*Uint64).Add (inline)
+     1.42s  9.03% 62.02%      5.80s 36.90%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).Dispatch
+     1.01s  6.42% 68.45%      1.34s  8.52%  runtime.chanrecv
+     0.88s  5.60% 74.05%      1.63s 10.37%  github.com/KandakatlaChandramouli/fluxbatcher/internal/engine.RunSyntheticInference
+     0.88s  5.60% 79.64%      0.89s  5.66%  math/rand.(*rngSource).Uint64
+     0.75s  4.77% 84.41%      0.75s  4.77%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).hashShard (inline)
+     0.73s  4.64% 89.06%      0.73s  4.64%  github.com/KandakatlaChandramouli/fluxbatcher/internal/engine.mix64 (inline)
+     0.41s  2.61% 91.67%      1.30s  8.27%  math/rand.(*Rand).Uint64
+     0.36s  2.29% 93.96%      1.11s  7.06%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).shardIndex
+     0.33s  2.10% 96.06%      0.33s  2.10%  runtime.empty
+     0.27s  1.72% 97.77%      1.61s 10.24%  runtime.selectnbrecv
+     0.08s  0.51% 98.28%      0.08s  0.51%  runtime.asyncPreempt
+     0.04s  0.25% 98.54%      0.08s  0.51%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).TotalQueueDepth (inline)
+     0.01s 0.064% 98.60%      1.79s 11.39%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Worker).Run
+     0.01s 0.064% 98.66%      0.10s  0.64%  runtime.mallocgc
+         0     0% 98.66%      1.69s 10.75%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Worker).flush

@@ -1,0 +1,26 @@
+File: runtime
+Build ID: 4ebeba7a348d01f5fc307370eeb43b90b9a20f36
+Type: cpu
+Time: 2026-05-19 12:07:53 UTC
+Duration: 10.21s, Total samples = 15.83s (155.00%)
+Showing nodes accounting for 15.64s, 98.80% of 15.83s total
+Dropped 19 nodes (cum <= 0.08s)
+      flat  flat%   sum%        cum   cum%
+     3.16s 19.96% 19.96%      3.24s 20.47%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*RingBuffer).Enqueue
+     3.14s 19.84% 39.80%     13.98s 88.31%  main.producerLoop
+     1.75s 11.05% 50.85%      1.76s 11.12%  sync/atomic.(*Uint64).Add (inline)
+     1.61s 10.17% 61.02%      6.11s 38.60%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).Dispatch
+     0.91s  5.75% 66.77%      1.29s  8.15%  runtime.chanrecv
+     0.86s  5.43% 72.20%      1.72s 10.87%  github.com/KandakatlaChandramouli/fluxbatcher/internal/engine.RunSyntheticInference
+     0.84s  5.31% 77.51%      0.86s  5.43%  github.com/KandakatlaChandramouli/fluxbatcher/internal/engine.mix64 (inline)
+     0.80s  5.05% 82.56%      0.83s  5.24%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).hashShard (inline)
+     0.71s  4.49% 87.05%      0.72s  4.55%  math/rand.(*rngSource).Uint64
+     0.42s  2.65% 89.70%      1.71s 10.80%  runtime.selectnbrecv
+     0.39s  2.46% 92.17%      1.12s  7.08%  math/rand.(*Rand).Uint64
+     0.38s  2.40% 94.57%      0.38s  2.40%  runtime.empty
+     0.37s  2.34% 96.90%      1.20s  7.58%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).shardIndex
+     0.28s  1.77% 98.67%      0.28s  1.77%  runtime.asyncPreempt
+     0.01s 0.063% 98.74%      0.08s  0.51%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Dispatcher).TotalQueueDepth (inline)
+     0.01s 0.063% 98.80%      1.85s 11.69%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Worker).Run
+         0     0% 98.80%      1.78s 11.24%  github.com/KandakatlaChandramouli/fluxbatcher/internal/batcher.(*Worker).flush
+         0     0% 98.80%      0.08s  0.51%  runtime.mallocgc
